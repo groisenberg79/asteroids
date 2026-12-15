@@ -1,3 +1,4 @@
+import sys
 from textwrap import fill
 import pygame
 from asteroid import Asteroid
@@ -6,6 +7,7 @@ from logger import log_state
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from logger import log_event
 
 def main():
 
@@ -34,6 +36,13 @@ def main():
                 return
         pygame.Surface.fill(screen, "black")
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.colides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()
